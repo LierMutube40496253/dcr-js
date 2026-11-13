@@ -288,3 +288,9 @@ Chain 20 default-duration test finished: 15:20-15:43 on 6 Nov (23 min), 4 of 4 O
 - Chain 60/80 (`analysis/E1_4b_chain6080_results.md`): 0% acceptance from the initial marking in all 12 runs. The trace frontier never passed the first stage (4-5 events left: 0-31% success). Few episodes (failures run 300 steps). Options: frontier step 1, shorter time limit for partway episodes.
 - Disk (read-only survey): repo run files 33.7 GB (traces 13.7, run logs 11.1, TensorBoard 8.7); WSL working folders 15.6 GB, duplicates of repo files. AL_ projected at 7-10 GB. Nothing deleted.
 - Study 1 overview started: `analysis/Study1_results_overview.md`; E1.5 and E1.6/E1.7 rows pending.
+
+## 13 Nov 2026: push; AL_ sweep interrupted
+- Pushed special-course to origin at fdaa3ce (8 local commits).
+- No LaTeX compiler in WSL or on Windows, and no `Reward_design_results_summary.tex` was found; the user compiles it on Overleaf.
+- AL_ sweep: the laptop slept on 11 Nov at about 00:05. The sweep resumed on 13 Nov at about 14:03 and stopped at 15:43 (Ubuntu window closed or WSL stopped). 56 of 116 runs OK with `~/check_al.py`: A2C on Expense, LoanApp and Mined 05 complete; DQN 7, 7 and 6 of 12. Three DQN runs spanned the sleep (Expense s2 w = 0, LoanApp s2 w = 0, Mined 05 s1 w = 1). They pass the check, but their wall-clock time is meaningless; exclude them from timing. Partial files of the 2 interrupted runs (2 trace CSVs) and the WSL working folders deleted after checking that every finished run had its repo copy.
+- Restart script `~/sweeps_al_restart.sh`: runs only runs without an [OK] line, clears a run's leftovers before starting it, and appends to the existing .out files. `--list` shows the 60 missing runs, identical to the check's list. Tabular Q timing: about 4 min per 100,000-step run alone. Estimate for the 60 runs: about 5-6 h with 3 jobs at a time.
