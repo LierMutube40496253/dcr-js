@@ -124,6 +124,12 @@ python scripts/special_course_tests/test_n_algorithms.py
 #    MiniZinc points; LoanApp with roles: fastest (3,120, 408), cheapest (1,092, 1,632); chain 20 with
 #    default duration 1 at w = 0.5: 5 steps, objective 2.5. Under a minute.
 python scripts/special_course_tests/test_o_exact_optimum.py
+
+# p. E1.6 --obs-abstraction enabled_pending (Expense, LoanApp): off, 3 bits per event as before; on, 2 bits
+#    per event (enabled from the adapter's mask, included-and-pending), checked against the adapter after
+#    every step of masked random walks; two markings that differ only in executed events give the same
+#    observation on and different ones off. Port 5026, under a minute.
+python scripts/special_course_tests/test_p_abstraction.py
 ```
 
 ## Results, 24 Oct 2026 (Windows .venv; c also run in WSL .venv-linux with identical numbers)

@@ -70,7 +70,11 @@ def switch_tag(args) -> str:
     if args.default_duration is not None:
         parts.append(f"defDur{args.default_duration:g}".replace(".", "p"))
     if args.partway_starts != "none":
-        parts.append("ps" + args.partway_starts.capitalize() + (f"Step{args.partway_step}" if args.partway_step != 1 else ""))
+        parts.append("ps" + args.partway_starts.capitalize() + (f"Step{args.partway_step}" if args.partway_step != 1 else "")
+                     + (f"TL{args.partway_timelimit_factor:g}".replace(".", "p")
+                        if args.partway_timelimit_factor is not None else ""))
+    if args.obs_abstraction != "none":
+        parts.append("absEP")
     # E1.8: shieldOff = her RL-only mode; violFix = violations priced as legal steps; then the price:
     # vp<X> for a fixed price other than 10, lagI<init>L<lr> for the Lagrangian multiplier
     if args.shield_off:
@@ -220,6 +224,8 @@ def run_one(args, xml: Path, seed: int, alpha: float, eps: float) -> bool:
                         train_cmd += ["--partway-timelimit-factor", str(args.partway_timelimit_factor)]
                     if args.partway_step != 1:
                         train_cmd += ["--partway-step", str(args.partway_step)]
+                if args.obs_abstraction != "none":
+                    train_cmd += ["--obs-abstraction", args.obs_abstraction]
                 if args.violation_fix:
                     train_cmd += ["--violation-fix"]
                 if args.lagrange:
@@ -320,7 +326,12 @@ def main():
                         help="with --violation-fix: the price is a Lagrange multiplier updated per rollout")
     parser.add_argument("--lagrange-init", type=float, default=1.0)
     parser.add_argument("--lagrange-lr", type=float, default=3.0)
+    parser.add_argument("--obs-abstraction", choices=["none", "enabled_pending"], default="none",
+                        help="E1.6: enabled_pending = markings with the same enabled set and the same "
+                             "included-pending set share one observation (tag absEP)")
     args = parser.parse_args()
+    if args.partway_timelimit_factor is not None and args.partway_starts != "trace":
+        parser.error("--partway-timelimit-factor only applies with --partway-starts trace")
     if args.shield_off and args.algo != "ppo":
         parser.error("--shield-off has no effect with masking (no forbidden event is ever chosen)")
     if args.violation_fix and not (args.shield_off and args.shaping_fix):

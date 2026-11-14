@@ -330,6 +330,7 @@ def train(
     partway_step: int = 1,
     violation_fix: bool = False,
     lagrange: tuple | None = None,
+    obs_abstraction: str = "none",
 ):
     ts = time.strftime("%Y%m%dT%H%M%S")
     run_name = f"exp_{exp_id}_{ts}"
@@ -372,6 +373,8 @@ def train(
             print(f"Partway traces: {partway_traces}")
             print(f"Partway time limit factor: {partway_timelimit_factor}")
             print(f"Partway step: {partway_step}")
+    if obs_abstraction != "none":
+        print(f"Observation:    {obs_abstraction} (enabled and included-pending bits per event; E1.6)")
     if violation_fix:
         print(f"Violations:     priced as legal steps plus a violation price (VIOLATION_FIX)")
     if lagrange:
@@ -392,7 +395,7 @@ def train(
                           partway_starts=partway_starts, partway_initial_share=partway_initial_share,
                           partway_prob=partway_prob, partway_max=partway_max, partway_traces=partway_traces,
                           partway_timelimit_factor=partway_timelimit_factor, partway_seed=seed + seed_offset,
-                          partway_step=partway_step)
+                          partway_step=partway_step, obs_abstraction=obs_abstraction)
             # Ensure each env instance gets a deterministic seed.
             e.reset(seed=seed + seed_offset)
             return Monitor(e)
@@ -515,6 +518,8 @@ if __name__ == "__main__":
     parser.add_argument("--lagrange-lr", type=float, default=3.0,
                         help="multiplier learning rate on violations per step (see agents/lagrange.py)")
 
+    parser.add_argument("--obs-abstraction", choices=["none", "enabled_pending"], default="none",
+                        help="E1.6: none = her observation; enabled_pending = enabled and included-pending bits")
     args = parser.parse_args()
     if args.lagrange and not args.violation_fix:
         parser.error("--lagrange needs --violation-fix")
@@ -542,4 +547,5 @@ if __name__ == "__main__":
         partway_step=args.partway_step,
         violation_fix=args.violation_fix,
         lagrange=(args.lagrange_init, args.lagrange_lr) if args.lagrange else None,
+        obs_abstraction=args.obs_abstraction,
     )

@@ -37,8 +37,15 @@ class DCRGymEnv(gym.Env):
     def __init__(self, node_url="http://localhost:5001", truncation_fix=False, dead_end_truncate=False,
                  fix_dead_end=False, partway_starts="none", partway_initial_share=0.2, partway_prob=1.0,
                  partway_max=20, partway_traces=None, partway_timelimit_factor=None, partway_seed=0,
-                 partway_step=1):
+                 partway_step=1, obs_abstraction="none"):
         super().__init__()
+        # Special-course E1.6 switch, "none" by default (her 3 bits per event: included, executed,
+        # pending). "enabled_pending": 2 bits per event, enabled (some action of the event is allowed by
+        # the adapter's mask) and included-and-pending. Markings with the same enabled set and the same
+        # included-pending set give the same observation; the executed bits are dropped.
+        if obs_abstraction not in ("none", "enabled_pending"):
+            raise ValueError(f"unknown obs_abstraction {obs_abstraction!r}")
+        self.obs_abstraction = obs_abstraction
         # Special-course switch (issue A2), off by default: when on, step() returns
         # terminated = real acceptance and truncated = step limit reached without acceptance.
         self.truncation_fix = truncation_fix
@@ -77,7 +84,10 @@ class DCRGymEnv(gym.Env):
         # Budget dim appended only when k is finite; k=None → 36 dims, byte-identical to today.
         self.expert_budget_k = init.get("expertBudgetK")         # None when EXPERT_BUDGET_K unset
         self.expert_budget_remaining = init.get("expertBudgetRemaining")
-        obs_dim = n_events * 3 + (1 if self.expert_budget_k is not None else 0)
+        self._event_actions = {ev: [i for i, p in enumerate(self.event_role_pairs) if p["event"] == ev]
+                               for ev in self.event_list}
+        bits = 2 if obs_abstraction == "enabled_pending" else 3
+        obs_dim = n_events * bits + (1 if self.expert_budget_k is not None else 0)
         obs_dtype = np.float32 if self.expert_budget_k is not None else np.int8
         self.observation_space = spaces.Box(low=0, high=1, shape=(obs_dim,), dtype=obs_dtype)
         self.action_space = spaces.Discrete(n_actions)
@@ -94,13 +104,21 @@ class DCRGymEnv(gym.Env):
                 if not self.node["replay"](trace)["accepting"]:
                     raise ValueError(f"demonstration does not reach an accepting marking: {trace}")
 
-    def _state_to_obs(self, state, expert_budget_remaining=None):
+    def _state_to_obs(self, state, expert_budget_remaining=None, action_mask=None):
         arr = []
-        for ev in self.event_list:
-            included = 1 if ev in state.get("included", []) else 0
-            executed = 1 if ev in state.get("executed", []) else 0
-            pending = 1 if ev in state.get("pending", []) else 0
-            arr.extend([included, executed, pending])
+        if self.obs_abstraction == "enabled_pending":
+            if action_mask is None:
+                raise RuntimeError("obs_abstraction 'enabled_pending' needs the adapter's actionMask")
+            included_set, pending_set = set(state.get("included", [])), set(state.get("pending", []))
+            for ev in self.event_list:
+                enabled = 1 if any(action_mask[i] for i in self._event_actions[ev]) else 0
+                arr.extend([enabled, 1 if (ev in included_set and ev in pending_set) else 0])
+        else:
+            for ev in self.event_list:
+                included = 1 if ev in state.get("included", []) else 0
+                executed = 1 if ev in state.get("executed", []) else 0
+                pending = 1 if ev in state.get("pending", []) else 0
+                arr.extend([included, executed, pending])
         if self.expert_budget_k is not None:
             frac = float(expert_budget_remaining or 0) / self.expert_budget_k
             arr.append(min(1.0, max(0.0, frac)))
@@ -180,7 +198,7 @@ class DCRGymEnv(gym.Env):
         if self.partway_starts != "none":
             r = self._partway_start(r)
         self.expert_budget_remaining = r.get("expertBudgetRemaining")
-        obs = self._state_to_obs(r["state"], self.expert_budget_remaining)
+        obs = self._state_to_obs(r["state"], self.expert_budget_remaining, r.get("actionMask"))
         self.label_map = r.get("labelMap", self.label_map)
         self.action_mask = r.get("actionMask", state_to_mask(r.get("state", {}), self.event_list))
         self._adapter_mask = r.get("actionMask")
@@ -193,7 +211,7 @@ class DCRGymEnv(gym.Env):
         r = self.node["send_action"](int(action))
         result = r.get("result", {})
         self.expert_budget_remaining = result.get("expertBudgetRemaining", self.expert_budget_remaining)
-        obs = self._state_to_obs(result.get("state", {}), self.expert_budget_remaining)
+        obs = self._state_to_obs(result.get("state", {}), self.expert_budget_remaining, r.get("actionMask"))
         reward = result.get("stepReward", result.get("reward", 0))
         done = bool(result.get("done", False))
         self.action_mask = r.get("actionMask") or state_to_mask(result.get("state", {}), self.event_list)
