@@ -75,6 +75,9 @@ def switch_tag(args) -> str:
                         if args.partway_timelimit_factor is not None else ""))
     if args.obs_abstraction != "none":
         parts.append("absEP")
+    # E1.5 DQN check: final exploration epsilon other than the DQN_SETTINGS value (0.05)
+    if args.dqn_final_eps is not None:
+        parts.append(f"eps{args.dqn_final_eps:g}".replace(".", "p"))
     # E1.8: shieldOff = her RL-only mode; violFix = violations priced as legal steps; then the price:
     # vp<X> for a fixed price other than 10, lagI<init>L<lr> for the Lagrangian multiplier
     if args.shield_off:
@@ -226,6 +229,8 @@ def run_one(args, xml: Path, seed: int, alpha: float, eps: float) -> bool:
                         train_cmd += ["--partway-step", str(args.partway_step)]
                 if args.obs_abstraction != "none":
                     train_cmd += ["--obs-abstraction", args.obs_abstraction]
+                if args.dqn_final_eps is not None:
+                    train_cmd += ["--dqn-final-eps", str(args.dqn_final_eps)]
                 if args.violation_fix:
                     train_cmd += ["--violation-fix"]
                 if args.lagrange:
@@ -329,7 +334,14 @@ def main():
     parser.add_argument("--obs-abstraction", choices=["none", "enabled_pending"], default="none",
                         help="E1.6: enabled_pending = markings with the same enabled set and the same "
                              "included-pending set share one observation (tag absEP)")
+    parser.add_argument("--dqn-final-eps", type=float, default=None,
+                        help="E1.5 DQN check: final exploration epsilon of maskable_dqn (default: 0.05 as "
+                             "in DQN_SETTINGS; tag eps<X>)")
+    parser.add_argument("--print-ids", action="store_true",
+                        help="print the run ids these arguments give, one per line, and exit (runs nothing)")
     args = parser.parse_args()
+    if args.dqn_final_eps is not None and (args.algo != "maskable_dqn" or not 0 <= args.dqn_final_eps <= 1):
+        parser.error("--dqn-final-eps needs --algo maskable_dqn and a value in [0, 1]")
     if args.partway_timelimit_factor is not None and args.partway_starts != "trace":
         parser.error("--partway-timelimit-factor only applies with --partway-starts trace")
     if args.shield_off and args.algo != "ppo":
@@ -358,6 +370,11 @@ def main():
     pairs = weights_sweep_pairs() if args.weights_sweep else parse_pairs(
         args.pairs or "0,0;1,0;0,1;0.5,0.5;2,0.5;0.5,2")
     seeds = parse_seeds(args.seeds)
+    if args.print_ids:
+        for seed in seeds:
+            for alpha, eps in pairs:
+                print(make_exp_id(args.base, seed, alpha, eps, args.k, switch_tag(args)))
+        return
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
 
     print(f"Repository root: {ROOT}")

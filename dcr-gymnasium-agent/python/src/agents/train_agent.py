@@ -331,6 +331,7 @@ def train(
     violation_fix: bool = False,
     lagrange: tuple | None = None,
     obs_abstraction: str = "none",
+    dqn_final_eps: float | None = None,
 ):
     ts = time.strftime("%Y%m%dT%H%M%S")
     run_name = f"exp_{exp_id}_{ts}"
@@ -353,6 +354,8 @@ def train(
     elif algo == "maskable_dqn":
         print(f"Policy:         Masked DQN (invalid actions excluded in action choice and target max)")
         print(f"DQN settings:   {DQN_SETTINGS}")
+        if dqn_final_eps is not None:
+            print(f"DQN check:      final epsilon {dqn_final_eps} instead of {DQN_SETTINGS['exploration_final_eps']}")
     elif algo == "tabular_q":
         print(f"Policy:         Tabular Q-learning with the action mask")
         print(f"Q settings:     alpha 0.1, epsilon 1 -> 0.05 over the first 20% of steps, Q starts at 0")
@@ -448,7 +451,10 @@ def train(
         learn_kwargs["log_interval"] = 100
     elif algo == "maskable_dqn":
         from agents.masked_dqn import MaskedDQN
-        model = MaskedDQN("MlpPolicy", vec_env, **DQN_SETTINGS, **common)
+        dqn_settings = dict(DQN_SETTINGS)
+        if dqn_final_eps is not None:  # E1.5 DQN check, off by default
+            dqn_settings["exploration_final_eps"] = dqn_final_eps
+        model = MaskedDQN("MlpPolicy", vec_env, **dqn_settings, **common)
         learn_kwargs["log_interval"] = 100
     else:
         model = PPO("MlpPolicy", vec_env, ent_coef=ent_coef, **common)
@@ -520,7 +526,11 @@ if __name__ == "__main__":
 
     parser.add_argument("--obs-abstraction", choices=["none", "enabled_pending"], default="none",
                         help="E1.6: none = her observation; enabled_pending = enabled and included-pending bits")
+    parser.add_argument("--dqn-final-eps", type=float, default=None,
+                        help="E1.5 DQN check: final exploration epsilon of maskable_dqn (default 0.05, DQN_SETTINGS)")
     args = parser.parse_args()
+    if args.dqn_final_eps is not None and args.algo != "maskable_dqn":
+        parser.error("--dqn-final-eps needs --algo maskable_dqn")
     if args.lagrange and not args.violation_fix:
         parser.error("--lagrange needs --violation-fix")
     traces = None
@@ -548,4 +558,5 @@ if __name__ == "__main__":
         violation_fix=args.violation_fix,
         lagrange=(args.lagrange_init, args.lagrange_lr) if args.lagrange else None,
         obs_abstraction=args.obs_abstraction,
+        dqn_final_eps=args.dqn_final_eps,
     )

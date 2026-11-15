@@ -130,6 +130,21 @@ python scripts/special_course_tests/test_o_exact_optimum.py
 #    every step of masked random walks; two markings that differ only in executed events give the same
 #    observation on and different ones off. Port 5026, under a minute.
 python scripts/special_course_tests/test_p_abstraction.py
+
+# q. E1.6 exactness check (node-adapter/scripts/abstraction_check.ts), no training: Expense 17 markings,
+#    5 abstract states, best objective from the start = exact_optimum.ts at w = 0, 0.5, 1, no harmful group;
+#    LoanApp 283 markings, 94 abstract states, 8 harmful groups (3 on an optimal route) at every w, the "best
+#    shared action" policy still optimal from the start; --variant pending_executed removes them (116 states);
+#    Mined 05 200 markings, 31 abstract states, exact. Under a minute.
+python scripts/special_course_tests/test_q_abstraction_exactness.py
+
+# r. Options for the gap-closing sweep: run_local.py --print-ids (tags eps0p01, vp150, absEP; no g tag at gamma
+#    0.99; writes nothing); --dqn-final-eps refused without masked DQN; 2,000 steps of masked DQN on Expense
+#    without the option (final epsilon 0.05, gamma 1) and with --gamma 0.99 --dqn-final-eps 0.01 (saved model
+#    holds 0.01 and 0.99); node-adapter/scripts/visited_states.ts replays the first run's trace with no
+#    mismatch in the pending counts and at most 17 full / 5 abstract states. Port 5027, a few minutes; its
+#    files are deleted afterwards.
+python scripts/special_course_tests/test_r_run_options.py
 ```
 
 ## Results, 24 Oct 2026 (Windows .venv; c also run in WSL .venv-linux with identical numbers)
@@ -178,3 +193,12 @@ byte-identical bundle, so the committed bundle differs from hers only by the swi
 | i | PASS: same marking and mask for every prefix on both graphs, no reward in the answer; next step episodeSteps=1, only its own cost; illegal prefix 400, after first action 409; trace mode 55 of 300 resets initial; random prefix lengths 1..6 with max 6; time limit 2 x 1 + 10 = 12 steps, truncated |
 | j | PASS: all frontier rules with the fake stream; P(k = 0) = 0.502; environment: 20 finished partway episodes move j from 4 to 3 |
 
+
+## Results, 16 Nov 2026 (--dqn-final-eps, --print-ids and the E1.6 analysis scripts added; Windows .venv)
+
+| Test | Result |
+| --- | --- |
+| a | PASS: 2,048 rows each, identical row for row to fe01d1c (all switches off) |
+| n, p | PASS, as on 11 and 13 Nov (tabular Q 7 states) |
+| q | PASS: Expense 17 / 5, J at the start = exact optimum (0.375, 0.6946, 0.0714); LoanApp 283 / 94, 8 harmful groups (3 on an optimal route) at each w, policy gap 0; pending_executed 116 states, 0 harmful; Mined 05 200 / 31, exact |
+| r | PASS: all 5 run ids as expected, PPO with --dqn-final-eps refused, nothing written; DQN default final epsilon 0.05, gamma 1; with the options 0.01, 0.99; 0 forbidden actions; replay of 2,000 steps: 0 mismatches, 7 full and 4 abstract states |
