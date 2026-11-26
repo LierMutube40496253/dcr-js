@@ -129,24 +129,8 @@ def stop_process(proc: subprocess.Popen):
         proc.wait()
 
 
-def run_one(args, xml: Path, seed: int, alpha: float, eps: float) -> bool:
-    exp_id = make_exp_id(args.base, seed, alpha, eps, args.k, switch_tag(args))
-    node_url = f"http://localhost:{args.port}"
-    # With --fast-io the chatty run log and TensorBoard files are written on a fast local
-    # disk and copied into the repo afterwards (WSL: many small writes to /mnt/c are ~10x slower)
-    work_dir = args.fast_io if args.fast_io else LOGS_DIR
-    run_log = work_dir / f"run_{exp_id}.log"
-    tb_dir = args.fast_io / "dcr_tensorboard" if args.fast_io else None
-
-    start = datetime.now()
-    print(f"[RUN] {exp_id} | start {start:%Y-%m-%d %H:%M:%S} | alpha={alpha} eps={eps} "
-          f"seed={seed} steps={args.steps}", flush=True)
-
-    if adapter_answers(node_url):
-        print(f"[ERROR] Port {args.port} is already in use by another adapter; skipping {exp_id}",
-              flush=True)
-        return False
-
+def adapter_env(args, xml: Path, alpha: float, eps: float) -> dict:
+    """Environment for the adapter and trainer of one run (also used by eval_greedy.py)."""
     env = os.environ.copy()
     env["DCR_XML"] = str(xml)
     env["PORT"] = str(args.port)
@@ -178,6 +162,28 @@ def run_one(args, xml: Path, seed: int, alpha: float, eps: float) -> bool:
     # Unbuffered UTF-8 output so the log is live and Windows code pages cannot crash prints
     env["PYTHONUNBUFFERED"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
+    return env
+
+
+def run_one(args, xml: Path, seed: int, alpha: float, eps: float) -> bool:
+    exp_id = make_exp_id(args.base, seed, alpha, eps, args.k, switch_tag(args))
+    node_url = f"http://localhost:{args.port}"
+    # With --fast-io the chatty run log and TensorBoard files are written on a fast local
+    # disk and copied into the repo afterwards (WSL: many small writes to /mnt/c are ~10x slower)
+    work_dir = args.fast_io if args.fast_io else LOGS_DIR
+    run_log = work_dir / f"run_{exp_id}.log"
+    tb_dir = args.fast_io / "dcr_tensorboard" if args.fast_io else None
+
+    start = datetime.now()
+    print(f"[RUN] {exp_id} | start {start:%Y-%m-%d %H:%M:%S} | alpha={alpha} eps={eps} "
+          f"seed={seed} steps={args.steps}", flush=True)
+
+    if adapter_answers(node_url):
+        print(f"[ERROR] Port {args.port} is already in use by another adapter; skipping {exp_id}",
+              flush=True)
+        return False
+
+    env = adapter_env(args, xml, alpha, eps)
 
     ok = False
     run_log.write_bytes(b"")
@@ -266,7 +272,7 @@ def run_one(args, xml: Path, seed: int, alpha: float, eps: float) -> bool:
     return ok
 
 
-def main():
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--graph", type=Path, required=True, help="path to the DCR XML")
@@ -339,7 +345,10 @@ def main():
                              "in DQN_SETTINGS; tag eps<X>)")
     parser.add_argument("--print-ids", action="store_true",
                         help="print the run ids these arguments give, one per line, and exit (runs nothing)")
-    args = parser.parse_args()
+    return parser
+
+
+def check_args(parser: argparse.ArgumentParser, args) -> None:
     if args.dqn_final_eps is not None and (args.algo != "maskable_dqn" or not 0 <= args.dqn_final_eps <= 1):
         parser.error("--dqn-final-eps needs --algo maskable_dqn and a value in [0, 1]")
     if args.partway_timelimit_factor is not None and args.partway_starts != "trace":
@@ -360,6 +369,12 @@ def main():
         parser.error("--partway-step only applies with --partway-starts trace")
     if args.weights_sweep and args.pairs is not None:
         parser.error("--weights-sweep replaces --pairs; give one of them")
+
+
+def main():
+    parser = build_parser()
+    args = parser.parse_args()
+    check_args(parser, args)
 
     if args.fast_io:
         args.fast_io = args.fast_io.expanduser().resolve()

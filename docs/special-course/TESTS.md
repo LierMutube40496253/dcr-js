@@ -145,6 +145,15 @@ python scripts/special_course_tests/test_q_abstraction_exactness.py
 #    mismatch in the pending counts and at most 17 full / 5 abstract states. Port 5027, a few minutes; its
 #    files are deleted afterwards.
 python scripts/special_course_tests/test_r_run_options.py
+
+# s. Greedy evaluation (scripts/eval_greedy.py): the run id of one run of each gap-sweep job and of the older
+#    experiments is parsed back to the same tag, adapter environment and trainer settings; --check-only on all
+#    saved SV_/AL_/AB_/PD_/PS_/PT_/PA_/DC_ models (settings rebuilt and equal to the run logs); three saved
+#    models played with known results (tabular Q Expense and MaskablePPO LoanApp at the exact optimum, masked
+#    DQN Mined 05 stuck until the 300-step limit; final-20% gaps as in E1_5_algorithms_results.md) and three
+#    more that must play (shielded PPO, shield off with the Lagrangian, abstract observation). Needs the saved
+#    models in models/. Port 5028, under a minute.
+python scripts/special_course_tests/test_s_eval_greedy.py
 ```
 
 ## Results, 24 Oct 2026 (Windows .venv; c also run in WSL .venv-linux with identical numbers)
@@ -202,3 +211,11 @@ byte-identical bundle, so the committed bundle differs from hers only by the swi
 | n, p | PASS, as on 11 and 13 Nov (tabular Q 7 states) |
 | q | PASS: Expense 17 / 5, J at the start = exact optimum (0.375, 0.6946, 0.0714); LoanApp 283 / 94, 8 harmful groups (3 on an optimal route) at each w, policy gap 0; pending_executed 116 states, 0 harmful; Mined 05 200 / 31, exact |
 | r | PASS: all 5 run ids as expected, PPO with --dqn-final-eps refused, nothing written; DQN default final epsilon 0.05, gamma 1; with the options 0.01, 0.99; 0 forbidden actions; replay of 2,000 steps: 0 mismatches, 7 full and 4 abstract states |
+
+## Results, 26 Nov 2026 (eval_greedy.py added; run_local.py helpers cut out; Windows .venv)
+
+| Test | Result |
+| --- | --- |
+| a | PASS: 2,048 rows each, identical row for row to fe01d1c (all switches off) |
+| r | PASS, same as 16 Nov (5 ids, refusal, DQN 0.05/1.0 and 0.01/0.99, 0 mismatches, 7 full / 4 abstract states) |
+| s | PASS: 13 run ids rebuilt (all gap-sweep jobs and older experiments); --check-only 344 of 344 saved models, 50 adapter groups; tabular Q Expense 2 steps, gap 0 (train 0.009); MaskablePPO LoanApp 5 steps, gap 0 (train 0.114); masked DQN Mined 05 not accepted, 300 steps (train gap 14.04); shielded PPO Expense accepted in 2 steps; Lagrangian LoanApp 1 step with 1 violation; AB_ Mined 09 accepted in 53 steps. 23 s |

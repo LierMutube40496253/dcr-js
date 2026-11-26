@@ -9,7 +9,7 @@ result file. Branch `special-course`; every switch is off by default, so with no
 | `docs/special-course/analysis/` | The analysis scripts (`*.py`) and result files (`*.md`), copied from the working folder `SpecialCourse/analysis/` (outside the repository). The result files were written from the scripts' console output. |
 | `docs/special-course/analysis/data/` | Small input and output files: the two shortened demonstration traces for chains 60/80, `E1_5_exact/` (exact optima, and the gamma 0.99 optima) and `E1_6_exact/` (exactness check, refinement variants, visited-state counts). 117 KB in all; see "Data files" below. |
 | `docs/special-course/sweeps/` | The Ubuntu (WSL) sweep scripts `sweeps_*.sh`, which start the runs, and `check_*.py`, which check that every run finished with the intended switches. They were run from the home folder, so their paths are those of the original machine (`/mnt/c/Users/.../SpecialCourse/...`). Set `ROOT`/`DCR_ROOT`, `PY`, `D` and `A` at the top for another machine. |
-| `docs/special-course/` | `TESTS.md` (tests a-r), `CODE_ISSUES_AND_CHANGES.md` (every switch), `METHOD_NOTES.md`, `SESSION_LOG.md`. |
+| `docs/special-course/` | `TESTS.md` (tests a-s), `CODE_ISSUES_AND_CHANGES.md` (every switch), `METHOD_NOTES.md`, `SESSION_LOG.md`. |
 
 Not in the repository: the run logs, about 27 GB of logs, 9 GB of TensorBoard files and 0.2 GB of models (ignored by
 git; see "Where the logs are").
@@ -178,6 +178,22 @@ Not run.
 - **Fifth variant, fixed penalty 150:**
   - Sweep: `sweeps_gaps.sh`. Switches: `--shield-off --violation-fix --violation-price 150` (tag `vp150`).
   - Analysis: add `vp150` to the run-name pattern of `e1_8_safe_rl.py`.
+
+## Greedy evaluation of the saved models (all experiments)
+- **What:** one deterministic episode per saved model from the initial marking, at most 300 steps (PPO and
+  MaskablePPO `deterministic=True`, masked DQN and tabular Q masked argmax), against the final 20% of training of
+  the same run. No training; the models are not changed.
+- **Command** (from `dcr-gymnasium-agent/python`, after the sweeps have finished):
+  `python scripts/eval_greedy.py --out-dir ../../../analysis/eval_greedy`
+  - Default prefixes `SV,AL,AB,PD,PS,PT,PA,DC`; `--prefixes`, `--match` (comma-separated parts of run ids) and
+    `--limit` choose fewer models; `--check-only` only rebuilds and checks the settings, starting no adapter.
+  - Each model's switches are rebuilt from its run id and checked against its run log (adapter start-up lines
+    and trainer header); a model that fails a check is listed as not played.
+- **Needs:** `models/` (the saved models), and `scripts/logs/` for the run logs and train trace CSVs.
+- **Result:** `greedy_<prefix>.csv` (one row per model: accepted, compliant, steps, blocked attempts,
+  violations, cost, duration, objective, gap to `E1_5_exact` where it has the graph and weight, the trace, and
+  the final-20% training columns) and `greedy_<prefix>.md` (one line per graph, variant and weight over seeds).
+- **Test:** test s (`TESTS.md`).
 
 ## Summary of Study 1
 `analysis/Study1_results_overview.md` collects the main numbers of every experiment, with links to the result files.
