@@ -313,3 +313,9 @@ Chain 20 default-duration test finished: 15:20-15:43 on 6 Nov (23 min), 4 of 4 O
 - `run_local.py --print-ids` added (prints run ids, runs nothing). Tests q (exactness check) and r (new options, replay) added; a, n, p, q, r PASS (a still identical to her code).
 - Sweep `~/sweeps_gaps.sh` + `~/check_gaps.py`: 76 runs (PA_ chain 60/80 with abstraction 4, DC_ 24, SV_ vp150 12, AB_ small graphs 36), longest first, 3 at a time, re-entrant per run (skips runs with an [OK] line). Estimate about 6.5 h from earlier run times. Not started.
 - Smoke of `~/sweeps_gaps.sh` from the worktree (seed 1, w = 0.5, 2,000 steps, 14 runs): 14 of 14 OK with `~/check_gaps.py --smoke`; starting it again skipped all 14; smoke files deleted. Branch e16-gaps fast-forwarded into special-course and the worktree removed, so the sweep runs from the main checkout.
+
+## 26 Nov 2026: SC-D2 package
+- Copied the analysis scripts and result files (`SpecialCourse/analysis/*.py`, `*.md`; no zip, PDF, CSV or JSON) into `docs/special-course/analysis/` (39 files) and the Ubuntu sweep and check scripts (`~/sweeps_*.sh`, `~/check_*.py`) into `docs/special-course/sweeps/` (27 files). Left out `E1_8_safe_rl_quickcheck.md`: a note from another chat with an instruction addressed to Claude Code, so prompt material; its numbers are reproduced in `E1_8_safe_rl_results.md`. No other file holds prompt text; the sweep scripts contain the original machine's paths.
+- New `docs/special-course/REPRODUCE.md`: per experiment (E1.1-E1.8) the run_local.py command, run-id prefix, sweep and check script, analysis script and result file, plus where the logs are. Five documented commands checked with `--print-ids` against existing run logs.
+- Correction: `e1_8_safe_rl.py` does not match the `vp150` runs yet (its run-name pattern needs the tag); the E1.8 result file said otherwise and was fixed.
+- `~/sweeps_gaps.sh` not started yet (no sweep_gaps output, no trainer running). Tests a and p PASS.
