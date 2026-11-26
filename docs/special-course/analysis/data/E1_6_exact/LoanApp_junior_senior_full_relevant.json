@@ -1,0 +1,83 @@
+{
+ "graph": "LoanApp_junior_senior.xml",
+ "maxCost": 767,
+ "maxDuration": 478,
+ "roles": [
+  "Expert",
+  "Junior"
+ ],
+ "defaultDuration": null,
+ "noRoles": false,
+ "nodes": 283,
+ "fullStates": 283,
+ "abstractStates": 283,
+ "accepting": 51,
+ "deadEnds": 0,
+ "largestGroup": 1,
+ "groupsWith2Plus": 0,
+ "variant": "full_relevant",
+ "byWeight": [
+  {
+   "w": 0,
+   "J0": 0.8535564853556485,
+   "greedyAbstractPolicy": {
+    "objective": 0.8535564853556485,
+    "steps": 5,
+    "gap": 0
+   },
+   "mergedAcceptingOnly": 0,
+   "merged": 0,
+   "mergedWithDifferentJ": 0,
+   "differentJOnOptimalRoute": 0,
+   "mixedDeadEnd": 0,
+   "harmful": 0,
+   "harmfulOnOptimalRoute": 0,
+   "markingsInHarmful": 0,
+   "maxRegret": 0,
+   "reachableOnOptimalRoute": 10,
+   "examples": []
+  },
+  {
+   "w": 0.5,
+   "J0": 2.3601978583079215,
+   "greedyAbstractPolicy": {
+    "objective": 2.360197858307921,
+    "steps": 5,
+    "gap": -4.440892098500626e-16
+   },
+   "mergedAcceptingOnly": 0,
+   "merged": 0,
+   "mergedWithDifferentJ": 0,
+   "differentJOnOptimalRoute": 0,
+   "mixedDeadEnd": 0,
+   "harmful": 0,
+   "harmfulOnOptimalRoute": 0,
+   "markingsInHarmful": 0,
+   "maxRegret": 0,
+   "reachableOnOptimalRoute": 10,
+   "examples": []
+  },
+  {
+   "w": 1,
+   "J0": 1.423728813559322,
+   "greedyAbstractPolicy": {
+    "objective": 1.4237288135593218,
+    "steps": 5,
+    "gap": -2.220446049250313e-16
+   },
+   "mergedAcceptingOnly": 0,
+   "merged": 0,
+   "mergedWithDifferentJ": 0,
+   "differentJOnOptimalRoute": 0,
+   "mixedDeadEnd": 0,
+   "harmful": 0,
+   "harmfulOnOptimalRoute": 0,
+   "markingsInHarmful": 0,
+   "maxRegret": 0,
+   "reachableOnOptimalRoute": 10,
+   "examples": []
+  }
+ ],
+ "splitByFuture": 283,
+ "seconds": 0.024
+}

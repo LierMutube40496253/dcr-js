@@ -1,0 +1,61 @@
+{
+ "graph": "Expense_Report_Diaz.xml",
+ "maxCost": 700,
+ "maxDuration": 7200,
+ "roles": [],
+ "budget": null,
+ "defaultDuration": null,
+ "noRoles": false,
+ "optima": [
+  {
+   "w": 0,
+   "objective": 0.375,
+   "cost": 710,
+   "duration": 2700,
+   "steps": 2,
+   "trace": [
+    "FillOutExpenseReport",
+    "WithdrawExpenseReport"
+   ],
+   "expanded": 3
+  },
+  {
+   "w": 0.5,
+   "objective": 0.6946428571428572,
+   "cost": 710,
+   "duration": 2700,
+   "steps": 2,
+   "trace": [
+    "FillOutExpenseReport",
+    "WithdrawExpenseReport"
+   ],
+   "expanded": 5
+  },
+  {
+   "w": 1,
+   "objective": 0.07142857142857142,
+   "cost": 50,
+   "duration": 10500,
+   "steps": 3,
+   "trace": [
+    "FillOutExpenseReport",
+    "Approve",
+    "PayOut"
+   ],
+   "expanded": 6
+  }
+ ],
+ "supportedFront": [
+  {
+   "cost": 710,
+   "duration": 2700,
+   "w_first": 0.53
+  },
+  {
+   "cost": 50,
+   "duration": 10500,
+   "w_first": 1
+  }
+ ],
+ "seconds": 0.019
+}

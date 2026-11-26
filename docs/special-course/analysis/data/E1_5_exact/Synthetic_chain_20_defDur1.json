@@ -1,0 +1,39 @@
+{
+ "graph": "Synthetic_chain_20.xml",
+ "maxCost": 1,
+ "maxDuration": 1,
+ "roles": [],
+ "budget": null,
+ "defaultDuration": 1,
+ "noRoles": false,
+ "optima": [
+  {
+   "w": 0.5,
+   "objective": 2.5,
+   "cost": 0,
+   "duration": 5,
+   "steps": 5,
+   "trace": [
+    "Act_Event_1",
+    "Act_Event_2",
+    "Act_Event_11",
+    "Act_Event_12",
+    "Act_Event_17"
+   ],
+   "expanded": 66
+  }
+ ],
+ "supportedFront": [
+  {
+   "cost": 0,
+   "duration": 5,
+   "w_first": 0.99
+  },
+  {
+   "cost": 0,
+   "duration": 4853,
+   "w_first": 1
+  }
+ ],
+ "seconds": 2.034
+}

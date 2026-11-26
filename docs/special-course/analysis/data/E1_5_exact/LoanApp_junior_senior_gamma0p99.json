@@ -1,0 +1,118 @@
+{
+ "graph": "LoanApp_junior_senior.xml",
+ "nodes": 283,
+ "gamma": 0.99,
+ "results": [
+  {
+   "w": 0,
+   "gamma": 0.99,
+   "discounted": {
+    "w": 0,
+    "gamma": 0.99,
+    "value": 95.22723087055438,
+    "objective": 0.8535564853556485,
+    "cost": 3120,
+    "duration": 408,
+    "steps": 5,
+    "route": [
+     "Check application form completeness/Expert",
+     "Check credit history/Expert",
+     "Appraise property/Expert",
+     "AML check/Expert",
+     "Assess loan risk/Expert"
+    ]
+   },
+   "undiscounted": {
+    "w": 0,
+    "gamma": 1,
+    "value": 99.14644351464435,
+    "objective": 0.8535564853556485,
+    "cost": 3120,
+    "duration": 408,
+    "steps": 5,
+    "route": [
+     "Check application form completeness/Expert",
+     "Appraise property/Expert",
+     "Check credit history/Expert",
+     "AML check/Expert",
+     "Assess loan risk/Expert"
+    ]
+   },
+   "gapToOptimum": 0
+  },
+  {
+   "w": 0.5,
+   "gamma": 0.99,
+   "discounted": {
+    "w": 0.5,
+    "gamma": 0.99,
+    "value": 93.759441051486,
+    "objective": 2.360197858307921,
+    "cost": 1757.6,
+    "duration": 1161,
+    "steps": 5,
+    "route": [
+     "Check application form completeness/Expert",
+     "Check credit history/Expert",
+     "Appraise property/Junior",
+     "AML check/Junior",
+     "Assess loan risk/Expert"
+    ]
+   },
+   "undiscounted": {
+    "w": 0.5,
+    "gamma": 1,
+    "value": 97.63980214169209,
+    "objective": 2.360197858307921,
+    "cost": 1757.6,
+    "duration": 1161,
+    "steps": 5,
+    "route": [
+     "Check application form completeness/Expert",
+     "Appraise property/Junior",
+     "Check credit history/Expert",
+     "AML check/Junior",
+     "Assess loan risk/Expert"
+    ]
+   },
+   "gapToOptimum": 0
+  },
+  {
+   "w": 1,
+   "gamma": 0.99,
+   "discounted": {
+    "w": 1,
+    "gamma": 0.99,
+    "value": 94.67223970335596,
+    "objective": 1.4237288135593218,
+    "cost": 1091.9999999999998,
+    "duration": 1632,
+    "steps": 5,
+    "route": [
+     "Check application form completeness/Junior",
+     "Check credit history/Junior",
+     "Appraise property/Junior",
+     "AML check/Junior",
+     "Assess loan risk/Junior"
+    ]
+   },
+   "undiscounted": {
+    "w": 1,
+    "gamma": 1,
+    "value": 98.5762711864407,
+    "objective": 1.4237288135593218,
+    "cost": 1091.9999999999998,
+    "duration": 1632,
+    "steps": 5,
+    "route": [
+     "Check application form completeness/Junior",
+     "Appraise property/Junior",
+     "Check credit history/Junior",
+     "AML check/Junior",
+     "Assess loan risk/Junior"
+    ]
+   },
+   "gapToOptimum": 0
+  }
+ ]
+}

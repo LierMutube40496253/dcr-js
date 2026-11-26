@@ -1,0 +1,80 @@
+{
+ "graph": "Expense_Report_Diaz.xml",
+ "maxCost": 700,
+ "maxDuration": 7200,
+ "roles": [],
+ "defaultDuration": null,
+ "noRoles": false,
+ "nodes": 17,
+ "fullStates": 17,
+ "abstractStates": 5,
+ "accepting": 10,
+ "deadEnds": 0,
+ "largestGroup": 10,
+ "groupsWith2Plus": 4,
+ "variant": "condition_executed",
+ "byWeight": [
+  {
+   "w": 0,
+   "J0": 0.375,
+   "greedyAbstractPolicy": {
+    "objective": 0.375,
+    "steps": 2,
+    "gap": 0
+   },
+   "mergedAcceptingOnly": 1,
+   "merged": 3,
+   "mergedWithDifferentJ": 0,
+   "differentJOnOptimalRoute": 0,
+   "mixedDeadEnd": 0,
+   "harmful": 0,
+   "harmfulOnOptimalRoute": 0,
+   "markingsInHarmful": 0,
+   "maxRegret": 0,
+   "reachableOnOptimalRoute": 3,
+   "examples": []
+  },
+  {
+   "w": 0.5,
+   "J0": 0.6946428571428572,
+   "greedyAbstractPolicy": {
+    "objective": 0.6946428571428572,
+    "steps": 2,
+    "gap": 0
+   },
+   "mergedAcceptingOnly": 1,
+   "merged": 3,
+   "mergedWithDifferentJ": 0,
+   "differentJOnOptimalRoute": 0,
+   "mixedDeadEnd": 0,
+   "harmful": 0,
+   "harmfulOnOptimalRoute": 0,
+   "markingsInHarmful": 0,
+   "maxRegret": 0,
+   "reachableOnOptimalRoute": 3,
+   "examples": []
+  },
+  {
+   "w": 1,
+   "J0": 0.07142857142857142,
+   "greedyAbstractPolicy": {
+    "objective": 0.07142857142857142,
+    "steps": 3,
+    "gap": 0
+   },
+   "mergedAcceptingOnly": 1,
+   "merged": 3,
+   "mergedWithDifferentJ": 0,
+   "differentJOnOptimalRoute": 0,
+   "mixedDeadEnd": 0,
+   "harmful": 0,
+   "harmfulOnOptimalRoute": 0,
+   "markingsInHarmful": 0,
+   "maxRegret": 0,
+   "reachableOnOptimalRoute": 4,
+   "examples": []
+  }
+ ],
+ "splitByFuture": 5,
+ "seconds": 0.002
+}

@@ -1,0 +1,124 @@
+{
+ "graph": "Mined_05_SyntheticReviewLarge.xml",
+ "nodes": 200,
+ "gamma": 0.99,
+ "results": [
+  {
+   "w": 0,
+   "gamma": 0.99,
+   "discounted": {
+    "w": 0,
+    "gamma": 0.99,
+    "value": 91.81829643256872,
+    "objective": 3.365217391304348,
+    "cost": 339,
+    "duration": 387,
+    "steps": 6,
+    "route": [
+     "invite reviewers",
+     "get review 1",
+     "get review 2",
+     "get review 3",
+     "collect reviews",
+     "decide"
+    ]
+   },
+   "undiscounted": {
+    "w": 0,
+    "gamma": 1,
+    "value": 96.63478260869566,
+    "objective": 3.365217391304348,
+    "cost": 339,
+    "duration": 387,
+    "steps": 6,
+    "route": [
+     "invite reviewers",
+     "get review 2",
+     "get review 3",
+     "get review 1",
+     "collect reviews",
+     "decide"
+    ]
+   },
+   "gapToOptimum": 0
+  },
+  {
+   "w": 0.5,
+   "gamma": 0.99,
+   "discounted": {
+    "w": 0.5,
+    "gamma": 0.99,
+    "value": 91.58668687224343,
+    "objective": 3.608745059288538,
+    "cost": 339,
+    "duration": 387,
+    "steps": 6,
+    "route": [
+     "invite reviewers",
+     "get review 1",
+     "get review 2",
+     "get review 3",
+     "collect reviews",
+     "decide"
+    ]
+   },
+   "undiscounted": {
+    "w": 0.5,
+    "gamma": 1,
+    "value": 96.39125494071146,
+    "objective": 3.608745059288538,
+    "cost": 339,
+    "duration": 387,
+    "steps": 6,
+    "route": [
+     "invite reviewers",
+     "get review 2",
+     "get review 3",
+     "get review 1",
+     "collect reviews",
+     "decide"
+    ]
+   },
+   "gapToOptimum": 0
+  },
+  {
+   "w": 1,
+   "gamma": 0.99,
+   "discounted": {
+    "w": 1,
+    "gamma": 0.99,
+    "value": 91.4004069369182,
+    "objective": 3.806818181818182,
+    "cost": 335,
+    "duration": 410,
+    "steps": 6,
+    "route": [
+     "invite reviewers",
+     "get review 1",
+     "get review 3",
+     "time-out 2",
+     "collect reviews",
+     "decide"
+    ]
+   },
+   "undiscounted": {
+    "w": 1,
+    "gamma": 1,
+    "value": 96.19318181818183,
+    "objective": 3.806818181818182,
+    "cost": 335,
+    "duration": 410,
+    "steps": 6,
+    "route": [
+     "invite reviewers",
+     "get review 3",
+     "get review 1",
+     "time-out 2",
+     "collect reviews",
+     "decide"
+    ]
+   },
+   "gapToOptimum": 0
+  }
+ ]
+}

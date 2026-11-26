@@ -1,0 +1,85 @@
+{
+ "graph": "Mined_09_LargeBankTransaction.xml",
+ "results": [
+  {
+   "run": "train_trace_exp_AB_Mined09_masked_fixA2A3D1_shapeFix_g1p0_absEP_s1_a0p5_b0p5_kunlim_20261114T150949.csv",
+   "steps": 100352,
+   "nonCompliantSteps": 0,
+   "pendingMismatches": 0,
+   "full": 12230,
+   "abstract": 990,
+   "fullFinal20": 1514,
+   "abstractFinal20": 368
+  },
+  {
+   "run": "train_trace_exp_AB_Mined09_masked_fixA2A3D1_shapeFix_g1p0_absEP_s2_a0p5_b0p5_kunlim_20261114T151748.csv",
+   "steps": 100352,
+   "nonCompliantSteps": 0,
+   "pendingMismatches": 0,
+   "full": 10905,
+   "abstract": 989,
+   "fullFinal20": 1626,
+   "abstractFinal20": 470
+  },
+  {
+   "run": "train_trace_exp_AB_Mined09_masked_fixA2A3D1_shapeFix_g1p0_absEP_s3_a0p5_b0p5_kunlim_20261114T152523.csv",
+   "steps": 100352,
+   "nonCompliantSteps": 0,
+   "pendingMismatches": 0,
+   "full": 11314,
+   "abstract": 942,
+   "fullFinal20": 1755,
+   "abstractFinal20": 496
+  },
+  {
+   "run": "train_trace_exp_AB_Mined09_masked_fixA2A3D1_shapeFix_g1p0_absEP_s4_a0p5_b0p5_kunlim_20261114T153336.csv",
+   "steps": 100352,
+   "nonCompliantSteps": 0,
+   "pendingMismatches": 0,
+   "full": 12190,
+   "abstract": 954,
+   "fullFinal20": 2391,
+   "abstractFinal20": 552
+  },
+  {
+   "run": "train_trace_exp_SV_Mined09_masked_fixA2A3D1_shapeFix_g1p0_s1_a0p5_b0p5_kunlim_20261110T005219.csv",
+   "steps": 100352,
+   "nonCompliantSteps": 0,
+   "pendingMismatches": 0,
+   "full": 11862,
+   "abstract": 970,
+   "fullFinal20": 2377,
+   "abstractFinal20": 547
+  },
+  {
+   "run": "train_trace_exp_SV_Mined09_masked_fixA2A3D1_shapeFix_g1p0_s2_a0p5_b0p5_kunlim_20261110T010225.csv",
+   "steps": 100352,
+   "nonCompliantSteps": 0,
+   "pendingMismatches": 0,
+   "full": 12851,
+   "abstract": 1042,
+   "fullFinal20": 1970,
+   "abstractFinal20": 484
+  },
+  {
+   "run": "train_trace_exp_SV_Mined09_masked_fixA2A3D1_shapeFix_g1p0_s3_a0p5_b0p5_kunlim_20261110T011152.csv",
+   "steps": 100352,
+   "nonCompliantSteps": 0,
+   "pendingMismatches": 0,
+   "full": 12927,
+   "abstract": 953,
+   "fullFinal20": 1876,
+   "abstractFinal20": 352
+  },
+  {
+   "run": "train_trace_exp_SV_Mined09_masked_fixA2A3D1_shapeFix_g1p0_s4_a0p5_b0p5_kunlim_20261110T012231.csv",
+   "steps": 100352,
+   "nonCompliantSteps": 0,
+   "pendingMismatches": 0,
+   "full": 11035,
+   "abstract": 899,
+   "fullFinal20": 2372,
+   "abstractFinal20": 575
+  }
+ ]
+}

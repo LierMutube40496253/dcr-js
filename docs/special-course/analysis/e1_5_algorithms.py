@@ -22,6 +22,8 @@ from pathlib import Path
 LOGS = Path(sys.argv[1])
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else None
 EXACT = Path(__file__).resolve().parent / "E1_5_exact"
+if not EXACT.is_dir():  # repository copy: docs/special-course/analysis/data/E1_5_exact
+    EXACT = Path(__file__).resolve().parent / "data" / "E1_5_exact"
 T = lambda x: str(x).strip().lower() in ("true", "1")
 GRAPHS = {"Expense": "Expense_Report_Diaz", "LoanApp": "LoanApp_junior_senior",
           "Mined05": "Mined_05_SyntheticReviewLarge", "Synth20": "Synthetic_chain_20_defDur1"}

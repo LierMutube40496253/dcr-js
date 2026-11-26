@@ -1,0 +1,85 @@
+{
+ "graph": "Synthetic_chain_40.xml",
+ "results": [
+  {
+   "run": "train_trace_exp_AB_Synth40_masked_fixA2A3D1_shapeFix_g1p0_defDur1_absEP_s1_a0p5_b0p5_kunlim_20261114T150949.csv",
+   "steps": 100352,
+   "nonCompliantSteps": 0,
+   "pendingMismatches": 0,
+   "full": 42023,
+   "abstract": 40209,
+   "fullFinal20": 5607,
+   "abstractFinal20": 5489
+  },
+  {
+   "run": "train_trace_exp_AB_Synth40_masked_fixA2A3D1_shapeFix_g1p0_defDur1_absEP_s2_a0p5_b0p5_kunlim_20261114T151731.csv",
+   "steps": 100352,
+   "nonCompliantSteps": 0,
+   "pendingMismatches": 0,
+   "full": 46507,
+   "abstract": 43494,
+   "fullFinal20": 8328,
+   "abstractFinal20": 8093
+  },
+  {
+   "run": "train_trace_exp_AB_Synth40_masked_fixA2A3D1_shapeFix_g1p0_defDur1_absEP_s3_a0p5_b0p5_kunlim_20261114T152440.csv",
+   "steps": 100352,
+   "nonCompliantSteps": 0,
+   "pendingMismatches": 0,
+   "full": 38038,
+   "abstract": 36532,
+   "fullFinal20": 3779,
+   "abstractFinal20": 3696
+  },
+  {
+   "run": "train_trace_exp_AB_Synth40_masked_fixA2A3D1_shapeFix_g1p0_defDur1_absEP_s4_a0p5_b0p5_kunlim_20261114T153224.csv",
+   "steps": 100352,
+   "nonCompliantSteps": 0,
+   "pendingMismatches": 0,
+   "full": 43748,
+   "abstract": 40943,
+   "fullFinal20": 6033,
+   "abstractFinal20": 5806
+  },
+  {
+   "run": "train_trace_exp_PD_Synth40_masked_fixA2A3D1_shapeFix_g1p0_defDur1_s1_a0p5_b0p5_kunlim_20261109T160225.csv",
+   "steps": 100352,
+   "nonCompliantSteps": 0,
+   "pendingMismatches": 0,
+   "full": 46082,
+   "abstract": 43422,
+   "fullFinal20": 7782,
+   "abstractFinal20": 7570
+  },
+  {
+   "run": "train_trace_exp_PD_Synth40_masked_fixA2A3D1_shapeFix_g1p0_defDur1_s2_a0p5_b0p5_kunlim_20261109T161321.csv",
+   "steps": 100352,
+   "nonCompliantSteps": 0,
+   "pendingMismatches": 0,
+   "full": 45973,
+   "abstract": 43360,
+   "fullFinal20": 8677,
+   "abstractFinal20": 8489
+  },
+  {
+   "run": "train_trace_exp_PD_Synth40_masked_fixA2A3D1_shapeFix_g1p0_defDur1_s3_a0p5_b0p5_kunlim_20261109T164030.csv",
+   "steps": 100352,
+   "nonCompliantSteps": 0,
+   "pendingMismatches": 0,
+   "full": 44409,
+   "abstract": 42382,
+   "fullFinal20": 7173,
+   "abstractFinal20": 7043
+  },
+  {
+   "run": "train_trace_exp_PD_Synth40_masked_fixA2A3D1_shapeFix_g1p0_defDur1_s4_a0p5_b0p5_kunlim_20261109T164844.csv",
+   "steps": 100352,
+   "nonCompliantSteps": 0,
+   "pendingMismatches": 0,
+   "full": 39687,
+   "abstract": 38220,
+   "fullFinal20": 4282,
+   "abstractFinal20": 4216
+  }
+ ]
+}

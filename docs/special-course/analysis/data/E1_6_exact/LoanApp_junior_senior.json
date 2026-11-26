@@ -1,0 +1,515 @@
+{
+ "graph": "LoanApp_junior_senior.xml",
+ "maxCost": 767,
+ "maxDuration": 478,
+ "roles": [
+  "Expert",
+  "Junior"
+ ],
+ "defaultDuration": null,
+ "noRoles": false,
+ "nodes": 283,
+ "fullStates": 283,
+ "abstractStates": 94,
+ "accepting": 51,
+ "deadEnds": 0,
+ "largestGroup": 34,
+ "groupsWith2Plus": 57,
+ "variant": "enabled_pending",
+ "byWeight": [
+  {
+   "w": 0,
+   "J0": 0.8535564853556485,
+   "greedyAbstractPolicy": {
+    "objective": 0.8535564853556485,
+    "steps": 5,
+    "gap": 0
+   },
+   "mergedAcceptingOnly": 2,
+   "merged": 55,
+   "mergedWithDifferentJ": 8,
+   "differentJOnOptimalRoute": 3,
+   "mixedDeadEnd": 0,
+   "harmful": 8,
+   "harmfulOnOptimalRoute": 3,
+   "markingsInHarmful": 60,
+   "maxRegret": 0.08786610878661083,
+   "reachableOnOptimalRoute": 10,
+   "examples": [
+    {
+     "regret": 0.08786610878661083,
+     "bestSharedAction": "Check application form completeness/Expert",
+     "markings": 6,
+     "onOptimalRoute": true,
+     "enabled": [
+      "Check application form completeness",
+      "Appraise property",
+      "Check credit history",
+      "AML check"
+     ],
+     "includedPending": [
+      "Appraise property",
+      "AML check",
+      "Assess loan risk"
+     ],
+     "lowJ": {
+      "J": 0.4686192468619247,
+      "optimalActions": [
+       "Appraise property/Expert"
+      ],
+      "onOptimalRoute": false
+     },
+     "highJ": {
+      "J": 0.7081589958158996,
+      "optimalActions": [
+       "Appraise property/Expert",
+       "AML check/Expert"
+      ],
+      "onOptimalRoute": true
+     },
+     "difference": [
+      "AML check: IXP vs I-P"
+     ]
+    },
+    {
+     "regret": 0.05753138075313807,
+     "bestSharedAction": "Check credit history/Expert",
+     "markings": 6,
+     "onOptimalRoute": true,
+     "enabled": [
+      "Check application form completeness",
+      "Appraise property",
+      "Check credit history",
+      "AML check"
+     ],
+     "includedPending": [
+      "Check credit history",
+      "AML check",
+      "Assess loan risk"
+     ],
+     "lowJ": {
+      "J": 0.301255230125523,
+      "optimalActions": [
+       "Check credit history/Expert"
+      ],
+      "onOptimalRoute": false
+     },
+     "highJ": {
+      "J": 0.5407949790794979,
+      "optimalActions": [
+       "Check credit history/Expert",
+       "AML check/Expert"
+      ],
+      "onOptimalRoute": true
+     },
+     "difference": [
+      "AML check: IXP vs I-P"
+     ]
+    },
+    {
+     "regret": 0.05753138075313802,
+     "bestSharedAction": "Check credit history/Expert",
+     "markings": 6,
+     "onOptimalRoute": true,
+     "enabled": [
+      "Check application form completeness",
+      "Appraise property",
+      "Check credit history",
+      "AML check"
+     ],
+     "includedPending": [
+      "Appraise property",
+      "Check credit history",
+      "Assess loan risk"
+     ],
+     "lowJ": {
+      "J": 0.301255230125523,
+      "optimalActions": [
+       "Check credit history/Expert"
+      ],
+      "onOptimalRoute": false
+     },
+     "highJ": {
+      "J": 0.5261506276150627,
+      "optimalActions": [
+       "Appraise property/Expert",
+       "Check credit history/Expert"
+      ],
+      "onOptimalRoute": true
+     },
+     "difference": [
+      "Appraise property: IXP vs I-P"
+     ]
+    },
+    {
+     "regret": 0.05753138075313813,
+     "bestSharedAction": "Check application form completeness/Expert",
+     "markings": 12,
+     "onOptimalRoute": false,
+     "enabled": [
+      "Check application form completeness",
+      "Appraise property",
+      "Check credit history",
+      "AML check"
+     ],
+     "includedPending": [
+      "Appraise property",
+      "Check credit history",
+      "AML check",
+      "Assess loan risk"
+     ],
+     "lowJ": {
+      "J": 0.301255230125523,
+      "optimalActions": [
+       "Check credit history/Expert"
+      ],
+      "onOptimalRoute": false
+     },
+     "highJ": {
+      "J": 0.7384937238493724,
+      "optimalActions": [
+       "Appraise property/Expert",
+       "AML check/Expert"
+      ],
+      "onOptimalRoute": false
+     },
+     "difference": [
+      "Appraise property: IXP vs I-P",
+      "Check credit history: I-P vs IXP",
+      "AML check: IXP vs I-P"
+     ]
+    }
+   ]
+  },
+  {
+   "w": 0.5,
+   "J0": 2.3601978583079215,
+   "greedyAbstractPolicy": {
+    "objective": 2.360197858307921,
+    "steps": 5,
+    "gap": -4.440892098500626e-16
+   },
+   "mergedAcceptingOnly": 2,
+   "merged": 55,
+   "mergedWithDifferentJ": 8,
+   "differentJOnOptimalRoute": 3,
+   "mixedDeadEnd": 0,
+   "harmful": 8,
+   "harmfulOnOptimalRoute": 3,
+   "markingsInHarmful": 60,
+   "maxRegret": 0.1951716463098636,
+   "reachableOnOptimalRoute": 10,
+   "examples": [
+    {
+     "regret": 0.1951716463098636,
+     "bestSharedAction": "Check application form completeness/Expert",
+     "markings": 6,
+     "onOptimalRoute": true,
+     "enabled": [
+      "Check application form completeness",
+      "Appraise property",
+      "Check credit history",
+      "AML check"
+     ],
+     "includedPending": [
+      "Appraise property",
+      "AML check",
+      "Assess loan risk"
+     ],
+     "lowJ": {
+      "J": 1.3161769759918827,
+      "optimalActions": [
+       "Appraise property/Junior"
+      ],
+      "onOptimalRoute": false
+     },
+     "highJ": {
+      "J": 2.0345656063672513,
+      "optimalActions": [
+       "Appraise property/Junior",
+       "AML check/Junior"
+      ],
+      "onOptimalRoute": true
+     },
+     "difference": [
+      "AML check: IXP vs I-P"
+     ]
+    },
+    {
+     "regret": 0.13046060563080641,
+     "bestSharedAction": "Check credit history/Expert",
+     "markings": 6,
+     "onOptimalRoute": true,
+     "enabled": [
+      "Check application form completeness",
+      "Appraise property",
+      "Check credit history",
+      "AML check"
+     ],
+     "includedPending": [
+      "Check credit history",
+      "AML check",
+      "Assess loan risk"
+     ],
+     "lowJ": {
+      "J": 0.7712273543065685,
+      "optimalActions": [
+       "Check credit history/Expert"
+      ],
+      "onOptimalRoute": false
+     },
+     "highJ": {
+      "J": 1.4896159846819375,
+      "optimalActions": [
+       "Check credit history/Expert",
+       "AML check/Junior"
+      ],
+      "onOptimalRoute": true
+     },
+     "difference": [
+      "AML check: IXP vs I-P"
+     ]
+    },
+    {
+     "regret": 0.13046060563080641,
+     "bestSharedAction": "Check credit history/Expert",
+     "markings": 6,
+     "onOptimalRoute": true,
+     "enabled": [
+      "Check application form completeness",
+      "Appraise property",
+      "Check credit history",
+      "AML check"
+     ],
+     "includedPending": [
+      "Appraise property",
+      "Check credit history",
+      "Assess loan risk"
+     ],
+     "lowJ": {
+      "J": 0.7712273543065685,
+      "optimalActions": [
+       "Check credit history/Expert"
+      ],
+      "onOptimalRoute": false
+     },
+     "highJ": {
+      "J": 1.446637581622689,
+      "optimalActions": [
+       "Appraise property/Junior",
+       "Check credit history/Expert"
+      ],
+      "onOptimalRoute": true
+     },
+     "difference": [
+      "Appraise property: IXP vs I-P"
+     ]
+    },
+    {
+     "regret": 0.12785304370121064,
+     "bestSharedAction": "Check application form completeness/Expert",
+     "markings": 12,
+     "onOptimalRoute": false,
+     "enabled": [
+      "Check application form completeness",
+      "Appraise property",
+      "Check credit history",
+      "AML check"
+     ],
+     "includedPending": [
+      "Appraise property",
+      "Check credit history",
+      "AML check",
+      "Assess loan risk"
+     ],
+     "lowJ": {
+      "J": 0.7712273543065685,
+      "optimalActions": [
+       "Check credit history/Expert"
+      ],
+      "onOptimalRoute": false
+     },
+     "highJ": {
+      "J": 2.1018842089759042,
+      "optimalActions": [
+       "Appraise property/Junior",
+       "AML check/Junior"
+      ],
+      "onOptimalRoute": false
+     },
+     "difference": [
+      "Appraise property: IXP vs I-P",
+      "Check credit history: I-P vs IXP",
+      "AML check: IXP vs I-P"
+     ]
+    }
+   ]
+  },
+  {
+   "w": 1,
+   "J0": 1.423728813559322,
+   "greedyAbstractPolicy": {
+    "objective": 1.4237288135593218,
+    "steps": 5,
+    "gap": -2.220446049250313e-16
+   },
+   "mergedAcceptingOnly": 2,
+   "merged": 55,
+   "mergedWithDifferentJ": 8,
+   "differentJOnOptimalRoute": 3,
+   "mixedDeadEnd": 0,
+   "harmful": 8,
+   "harmfulOnOptimalRoute": 3,
+   "markingsInHarmful": 60,
+   "maxRegret": 0.10586701434159074,
+   "reachableOnOptimalRoute": 10,
+   "examples": [
+    {
+     "regret": 0.10586701434159074,
+     "bestSharedAction": "Check application form completeness/Junior",
+     "markings": 6,
+     "onOptimalRoute": true,
+     "enabled": [
+      "Check application form completeness",
+      "Appraise property",
+      "Check credit history",
+      "AML check"
+     ],
+     "includedPending": [
+      "Appraise property",
+      "AML check",
+      "Assess loan risk"
+     ],
+     "lowJ": {
+      "J": 0.7912646675358539,
+      "optimalActions": [
+       "Appraise property/Junior"
+      ],
+      "onOptimalRoute": false
+     },
+     "highJ": {
+      "J": 1.2466753585397652,
+      "optimalActions": [
+       "Appraise property/Junior",
+       "AML check/Junior"
+      ],
+      "onOptimalRoute": true
+     },
+     "difference": [
+      "AML check: IXP vs I-P"
+     ]
+    },
+    {
+     "regret": 0.07118644067796609,
+     "bestSharedAction": "Check credit history/Junior",
+     "markings": 6,
+     "onOptimalRoute": true,
+     "enabled": [
+      "Check application form completeness",
+      "Appraise property",
+      "Check credit history",
+      "AML check"
+     ],
+     "includedPending": [
+      "Check credit history",
+      "AML check",
+      "Assess loan risk"
+     ],
+     "lowJ": {
+      "J": 0.43441981747066494,
+      "optimalActions": [
+       "Check credit history/Junior"
+      ],
+      "onOptimalRoute": false
+     },
+     "highJ": {
+      "J": 0.8898305084745761,
+      "optimalActions": [
+       "Check credit history/Junior",
+       "AML check/Junior"
+      ],
+      "onOptimalRoute": true
+     },
+     "difference": [
+      "AML check: IXP vs I-P"
+     ]
+    },
+    {
+     "regret": 0.07118644067796598,
+     "bestSharedAction": "Check credit history/Junior",
+     "markings": 6,
+     "onOptimalRoute": true,
+     "enabled": [
+      "Check application form completeness",
+      "Appraise property",
+      "Check credit history",
+      "AML check"
+     ],
+     "includedPending": [
+      "Appraise property",
+      "Check credit history",
+      "Assess loan risk"
+     ],
+     "lowJ": {
+      "J": 0.43441981747066494,
+      "optimalActions": [
+       "Check credit history/Junior"
+      ],
+      "onOptimalRoute": false
+     },
+     "highJ": {
+      "J": 0.86245110821382,
+      "optimalActions": [
+       "Appraise property/Junior",
+       "Check credit history/Junior"
+      ],
+      "onOptimalRoute": true
+     },
+     "difference": [
+      "Appraise property: IXP vs I-P"
+     ]
+    },
+    {
+     "regret": 0.06936114732724907,
+     "bestSharedAction": "Check application form completeness/Junior",
+     "markings": 12,
+     "onOptimalRoute": false,
+     "enabled": [
+      "Check application form completeness",
+      "Appraise property",
+      "Check credit history",
+      "AML check"
+     ],
+     "includedPending": [
+      "Appraise property",
+      "Check credit history",
+      "AML check",
+      "Assess loan risk"
+     ],
+     "lowJ": {
+      "J": 0.43441981747066494,
+      "optimalActions": [
+       "Check credit history/Junior"
+      ],
+      "onOptimalRoute": false
+     },
+     "highJ": {
+      "J": 1.2831812255541069,
+      "optimalActions": [
+       "Appraise property/Junior",
+       "AML check/Junior"
+      ],
+      "onOptimalRoute": false
+     },
+     "difference": [
+      "Appraise property: IXP vs I-P",
+      "Check credit history: I-P vs IXP",
+      "AML check: IXP vs I-P"
+     ]
+    }
+   ]
+  }
+ ],
+ "splitByFuture": 116,
+ "seconds": 0.013
+}

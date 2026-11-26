@@ -7,17 +7,24 @@ result file. Branch `special-course`; every switch is off by default, so with no
 | Folder | Contents |
 | --- | --- |
 | `docs/special-course/analysis/` | The analysis scripts (`*.py`) and result files (`*.md`), copied from the working folder `SpecialCourse/analysis/` (outside the repository). The result files were written from the scripts' console output. |
+| `docs/special-course/analysis/data/` | Small input and output files: the two shortened demonstration traces for chains 60/80, `E1_5_exact/` (exact optima, and the gamma 0.99 optima) and `E1_6_exact/` (exactness check, refinement variants, visited-state counts). 117 KB in all; see "Data files" below. |
 | `docs/special-course/sweeps/` | The Ubuntu (WSL) sweep scripts `sweeps_*.sh`, which start the runs, and `check_*.py`, which check that every run finished with the intended switches. They were run from the home folder, so their paths are those of the original machine (`/mnt/c/Users/.../SpecialCourse/...`). Set `ROOT`/`DCR_ROOT`, `PY`, `D` and `A` at the top for another machine. |
 | `docs/special-course/` | `TESTS.md` (tests a-r), `CODE_ISSUES_AND_CHANGES.md` (every switch), `METHOD_NOTES.md`, `SESSION_LOG.md`. |
 
-Not in the repository (too large, or generated):
-- **Run logs:** about 27 GB of logs, 9 GB of TensorBoard files and 0.2 GB of models (ignored by git; see "Where the
-  logs are").
-- **The demonstration traces for chains 60/80:** `analysis/E1_4b_trace_Synthetic_chain_{60,80}_short.json`, read by
-  `--partway-trace-file`.
-- **The exact optima:** `analysis/E1_5_exact/*.json`, read by `e1_5_algorithms.py`; regenerate with `exact_optimum.ts`
-  (below).
-- **The E1.6 check outputs:** `analysis/E1_6_exact/*.json`.
+Not in the repository: the run logs, about 27 GB of logs, 9 GB of TensorBoard files and 0.2 GB of models (ignored by
+git; see "Where the logs are").
+
+## Data files (`docs/special-course/analysis/data/`)
+| File | What it is | Made by | Read by |
+| --- | --- | --- | --- |
+| `E1_4b_trace_Synthetic_chain_60_short.json`, `..._80_short.json` | the shortened demonstrations (55 and 77 events) for trace starts on chains 60/80 | E1.4b (shortened from the E1.3 traces) | `--partway-trace-file` (PS_, PT_, PA_ runs) |
+| `E1_5_exact/<graph>.json` (also `_k1`, `_noroles`, chain 20 `_defDur1`) | exact optimum per w and the supported Pareto points | `node-adapter/scripts/exact_optimum.ts` | `e1_5_algorithms.py` (looks next to itself, then in `data/E1_5_exact/`); test o |
+| `E1_5_exact/<graph>_gamma0p99.json` | best policy with gamma 0.99 against the gamma-1 optimum | `node-adapter/scripts/discounted_optimum.ts` | `E1_5_algorithms_results.md` (DQN check) |
+| `E1_6_exact/<graph>.json`, `<graph>_<variant>.json` | exactness check of the abstract view; refinement variants pending_executed, condition_executed, full_relevant | `node-adapter/scripts/abstraction_check.ts [--variant V]` | `E1_6_abstraction_results.md` |
+| `E1_6_exact/visited_Mined09.json`, `visited_Synth40.json` | distinct full and abstract states visited per run (AB_ against SV_ / PD_) | `node-adapter/scripts/visited_states.ts` | `E1_6_abstraction_results.md` |
+
+The sweep scripts read the demonstration traces from `$A` (the working analysis folder). Point `A` to
+`docs/special-course/analysis/data` to use the copies in the repository.
 
 ## Environment
 - **Python:** 3.12 in `dcr-gymnasium-agent/python/.venv` (Windows) or `.venv-linux` (WSL Ubuntu 24.04); `requirements.txt`.
@@ -116,11 +123,11 @@ Each run below uses baseline B plus the switches shown.
 | Late fall, chain 20: entropy 0.01 / gamma 0.99 | `sweeps_fall20.sh` | `--algo maskable_ppo --ent-coef 0.01` or `--gamma 0.99` | `FT_` | `e1_4b_decay_check.py <logs> "fall test"` | `E1_4b_fall_test_results.md` |
 | Default duration (step price), chain 20 | `sweeps_defdur20.sh` | `--algo maskable_ppo --default-duration 1` | `FD_` | `e1_4b_decay_check.py <logs> "duration test"` | `E1_4b_default_duration_results.md` |
 | Chain 40 with the step price | `sweeps_pd40.sh` | `--default-duration 1`, masked none / masked trace / PPO trace | `PD_` | `e1_4b_decay_check.py <logs> "chain 40 rerun"`, `e1_4b_partway.py` | `E1_4b_PD_rerun_results.md` |
-| Chains 60/80, first try (300,000 steps) | `sweeps_ps6080.sh` (+ `sweeps_ps6080_s80none.sh`) | `--algo maskable_ppo --default-duration 1 --partway-starts trace --partway-trace-file <short trace> --partway-step 3\|4`, or none | `PS_Synth60/80` | `e1_4b_chain6080.py` | `E1_4b_chain6080_results.md` |
+| Chains 60/80, first try (300,000 steps) | `sweeps_ps6080.sh` (+ `sweeps_ps6080_s80none.sh`) | `--algo maskable_ppo --default-duration 1 --partway-starts trace --partway-trace-file data/E1_4b_trace_Synthetic_chain_{60,80}_short.json --partway-step 3\|4`, or none | `PS_Synth60/80` | `e1_4b_chain6080.py` | `E1_4b_chain6080_results.md` |
 | Chains 60/80, second try | `sweeps_after_al.sh` (+ `sweeps_after_al_restart.sh`) | as above with `--partway-step 1 --partway-timelimit-factor 3` | `PT_` | `e1_4b_chain6080.py <logs> "retry"` | `E1_4b_chain6080_results.md` (second section) |
 
 Example (PT_, chain 60, seed 1):
-`python scripts/run_local.py --graph $D/synthetic/Synthetic_chain_60.xml --base PT_Synth60 --pairs 0.5,0.5 --seeds 1 --steps 300000 --algo maskable_ppo $B --default-duration 1 --partway-starts trace --partway-trace-file <analysis>/E1_4b_trace_Synthetic_chain_60_short.json --partway-step 1 --partway-timelimit-factor 3`
+`python scripts/run_local.py --graph $D/synthetic/Synthetic_chain_60.xml --base PT_Synth60 --pairs 0.5,0.5 --seeds 1 --steps 300000 --algo maskable_ppo $B --default-duration 1 --partway-starts trace --partway-trace-file ../../docs/special-course/analysis/data/E1_4b_trace_Synthetic_chain_60_short.json --partway-step 1 --partway-timelimit-factor 3`
 
 ### E1.5 Other algorithms (masked, baseline B)
 - **Runs:**
@@ -130,8 +137,8 @@ Example (PT_, chain 60, seed 1):
   - Example: `python scripts/run_local.py --graph $D/LoanApp_junior_senior.xml --base AL_LoanApp --pairs "0,1;0.5,0.5;1,0" --seeds 1,2,3,4 --algo maskable_dqn $B`
   - Reference, not rerun: `SV_*_masked` (E1.8) and `FD_Synth20`.
 - **Exact optimum:** from `node-adapter/`, run
-  `npx tsx scripts/exact_optimum.ts <graph.xml> <analysis>/E1_5_exact/<graph>.json` (chain 20: `--default-duration 1`).
-- **Analysis:** `e1_5_algorithms.py <logs>` reads `E1_5_exact/` next to itself. Result `E1_5_algorithms_results.md`.
+  `npx tsx scripts/exact_optimum.ts <graph.xml> ../docs/special-course/analysis/data/E1_5_exact/<graph>.json` (chain 20: `--default-duration 1`).
+- **Analysis:** `e1_5_algorithms.py <logs>` reads `E1_5_exact/` next to itself, or `data/E1_5_exact/` in the repository. Result `E1_5_algorithms_results.md`.
 - **DQN check:**
   - Sweep: `sweeps_gaps.sh`, prefix `DC_`, w = 0.5. Check `check_gaps.py`.
   - Variants: (a) `--algo maskable_dqn --gamma 0.99`; (b) `--algo maskable_dqn --gamma 1.0 --dqn-final-eps 0.01`.

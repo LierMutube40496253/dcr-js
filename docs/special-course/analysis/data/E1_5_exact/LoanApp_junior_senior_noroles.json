@@ -1,0 +1,64 @@
+{
+ "graph": "LoanApp_junior_senior.xml",
+ "maxCost": 767,
+ "maxDuration": 478,
+ "roles": [],
+ "budget": null,
+ "defaultDuration": null,
+ "noRoles": true,
+ "optima": [
+  {
+   "w": 0,
+   "objective": 1.707112970711297,
+   "cost": 1560,
+   "duration": 816,
+   "steps": 5,
+   "trace": [
+    "Check application form completeness",
+    "Check credit history",
+    "Appraise property",
+    "AML check",
+    "Assess loan risk"
+   ],
+   "expanded": 69
+  },
+  {
+   "w": 0.5,
+   "objective": 1.8705056378980214,
+   "cost": 1560,
+   "duration": 816,
+   "steps": 5,
+   "trace": [
+    "Check application form completeness",
+    "Check credit history",
+    "Appraise property",
+    "AML check",
+    "Assess loan risk"
+   ],
+   "expanded": 99
+  },
+  {
+   "w": 1,
+   "objective": 2.0338983050847457,
+   "cost": 1560,
+   "duration": 816,
+   "steps": 5,
+   "trace": [
+    "Check application form completeness",
+    "Check credit history",
+    "Appraise property",
+    "AML check",
+    "Assess loan risk"
+   ],
+   "expanded": 126
+  }
+ ],
+ "supportedFront": [
+  {
+   "cost": 1560,
+   "duration": 816,
+   "w_first": 1
+  }
+ ],
+ "seconds": 0.382
+}

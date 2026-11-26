@@ -1,0 +1,101 @@
+{
+ "graph": "Expense_Report_Diaz.xml",
+ "nodes": 17,
+ "gamma": 0.99,
+ "results": [
+  {
+   "w": 0,
+   "gamma": 0.99,
+   "discounted": {
+    "w": 0,
+    "gamma": 0.99,
+    "value": 98.62666666666667,
+    "objective": 0.375,
+    "cost": 710,
+    "duration": 2700,
+    "steps": 2,
+    "route": [
+     "FillOutExpenseReport",
+     "WithdrawExpenseReport"
+    ]
+   },
+   "undiscounted": {
+    "w": 0,
+    "gamma": 1,
+    "value": 99.625,
+    "objective": 0.375,
+    "cost": 710,
+    "duration": 2700,
+    "steps": 2,
+    "route": [
+     "FillOutExpenseReport",
+     "WithdrawExpenseReport"
+    ]
+   },
+   "gapToOptimum": 0
+  },
+  {
+   "w": 0.5,
+   "gamma": 0.99,
+   "discounted": {
+    "w": 0.5,
+    "gamma": 0.99,
+    "value": 98.31119047619048,
+    "objective": 0.6946428571428572,
+    "cost": 710,
+    "duration": 2700,
+    "steps": 2,
+    "route": [
+     "FillOutExpenseReport",
+     "WithdrawExpenseReport"
+    ]
+   },
+   "undiscounted": {
+    "w": 0.5,
+    "gamma": 1,
+    "value": 99.30535714285715,
+    "objective": 0.6946428571428572,
+    "cost": 710,
+    "duration": 2700,
+    "steps": 2,
+    "route": [
+     "FillOutExpenseReport",
+     "WithdrawExpenseReport"
+    ]
+   },
+   "gapToOptimum": 0
+  },
+  {
+   "w": 1,
+   "gamma": 0.99,
+   "discounted": {
+    "w": 1,
+    "gamma": 0.99,
+    "value": 97.99571428571429,
+    "objective": 1.0142857142857142,
+    "cost": 710,
+    "duration": 2700,
+    "steps": 2,
+    "route": [
+     "FillOutExpenseReport",
+     "WithdrawExpenseReport"
+    ]
+   },
+   "undiscounted": {
+    "w": 1,
+    "gamma": 1,
+    "value": 99.92857142857142,
+    "objective": 0.07142857142857142,
+    "cost": 50,
+    "duration": 10500,
+    "steps": 3,
+    "route": [
+     "FillOutExpenseReport",
+     "Approve",
+     "PayOut"
+    ]
+   },
+   "gapToOptimum": 0.9428571428571428
+  }
+ ]
+}
